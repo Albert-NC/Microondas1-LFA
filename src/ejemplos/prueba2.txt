@@ -1,0 +1,12 @@
+Start
+    
+    ABRIR;
+    ENCENDER;
+    MODO("POPCORN"); 
+    COCINAR(10, 90); 
+    APAGAR;
+    TIEMPO(30); 
+    POTENCIA(50);
+    COCINAR(5, 75); // Cocinar por 5 minutos al 75%
+    CERRAR;
+Finish;

@@ -1,0 +1,68 @@
+package microondas1;
+
+import java_cup.runtime.Symbol;
+
+parser code
+{:
+    private Symbol s;
+
+    public void syntax_error(Symbol s){
+        this.s = s;
+        System.err.println("Error de sintaxis detectado: Línea " + (s.left + 1) + 
+                           " Columna " + (s.right + 1) + 
+                           ". Token no esperado: " + s.value);
+    }
+
+    public void unrecovered_syntax_error(Symbol s) throws java.lang.Exception{
+        this.s = s;
+        System.err.println("Error sintáctico irrecuperable en Línea " + (s.left + 1));
+    }
+    
+    public Symbol getS(){
+        return this.s;
+    }
+:};
+
+terminal 
+    Start, Finish, 
+    ENCENDER, APAGAR, ABRIR, CERRAR, 
+    TIEMPO, POTENCIA, MODO, COCINAR, 
+    PARENTESIS_A, PARENTESIS_C, P_COMA, COMA, COMILLAS, 
+    CADENA, NUMERO, ERROR;
+
+non terminal INICIO, LISTA_COMANDOS, COMANDO, COMANDO_SIMPLE, COMANDO_PARAMETROS;
+
+start with INICIO; 
+
+INICIO ::= Start LISTA_COMANDOS Finish;
+
+LISTA_COMANDOS ::=
+      LISTA_COMANDOS COMANDO P_COMA
+    | COMANDO P_COMA
+;
+
+COMANDO ::=
+      COMANDO_SIMPLE
+    | COMANDO_PARAMETROS
+;
+
+COMANDO_SIMPLE ::=
+      ENCENDER
+    | APAGAR
+    | ABRIR
+    | CERRAR
+;
+
+COMANDO_PARAMETROS ::=
+      // COCINAR(NUMERO, NUMERO);
+      COCINAR PARENTESIS_A NUMERO COMA NUMERO PARENTESIS_C
+      
+      // MODO("CADENA");
+    | MODO PARENTESIS_A COMILLAS CADENA COMILLAS PARENTESIS_C
+    
+      // TIEMPO(NUMERO);
+    | TIEMPO PARENTESIS_A NUMERO PARENTESIS_C
+    
+      // POTENCIA(NUMERO);
+    | POTENCIA PARENTESIS_A NUMERO PARENTESIS_C
+;

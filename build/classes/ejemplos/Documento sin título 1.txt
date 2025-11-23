@@ -1,0 +1,15 @@
+Start;
+    ABRIR; // Abrir la puerta para meter el alimento
+    CERRAR; // Cerrar la puerta
+
+    // Comando principal: Cocinar 5 minutos a potencia 80
+    COCINAR(5, 80); 
+
+    // Pausar el ciclo brevemente (si el usuario pulsa un botón)
+    PAUSA; 
+    
+    // Configurar y ejecutar un modo preestablecido (e.g., palomitas de maíz)
+    MODO("POPCORN"); 
+    
+    APAGAR; // Detener completamente
+Finish;
